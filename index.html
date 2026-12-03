@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chá de Bebê do Mateo — Veronyca &amp; Eduardo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%235B7A56'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23FFFFFF'%3EM%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Você está convidado(a) para o Chá de Bebê do Mateo! Sábado, 30 de Janeiro de 2027 às 14:00h. Toque para abrir o convite interativo com música e confirmar presença." />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="Chá de Bebê do Mateo — Veronyca &amp; Eduardo" />
+  <meta property="og:description" content="Sábado, 30 de Janeiro de 2027 às 14:00h • Av. Presidente Kennedy, 3206 (Residencial Pateo Catalunya). Toque para abrir o convite interativo com música!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chá de Bebê do Mateo" />
+  <meta name="twitter:description" content="Sábado, 30 de Janeiro de 2027 às 14:00h • Toque para confirmar sua presença!" />
+  <meta name="twitter:image" content="assets/og-preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #E4F1E2;
+      --bg-deep: #D3E6D0;
+      --accent: #BC704D;
+      --ink: #46382E;
+      --ink-soft: #66574B;
+      --eyebrow: #566F52;
+      --btn-bg: #5B7A56;
+      --btn-hover: #4C6848;
+      --card-bg: rgba(255, 255, 252, 0.86);
+      --card-border: rgba(188, 112, 77, 0.28);
+      --rule-color: rgba(188, 112, 77, 0.50);
+      --frame-line: rgba(104, 130, 99, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    /* Main Responsive Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      background: radial-gradient(circle at 50% 42%, #EAF5E8 0%, var(--bg-paper) 60%, var(--bg-deep) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Layer 0: Parallax Warm Ambient Glows & Grain */
+    .ambient-layer {
+      position: fixed;
+      inset: -6%;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(55px);
+      opacity: 0.45;
+    }
+    .glow-1 {
+      width: 42vw; height: 42vw; max-width: 560px; max-height: 560px;
+      top: -8%; left: 12%;
+      background: radial-gradient(circle, rgba(255, 251, 232, 0.85), rgba(255, 251, 232, 0));
+    }
+    .glow-2 {
+      width: 38vw; height: 38vw; max-width: 500px; max-height: 500px;
+      bottom: -6%; right: 10%;
+      background: radial-gradient(circle, rgba(212, 163, 115, 0.22), rgba(212, 163, 115, 0));
+    }
+    .glow-3 {
+      width: 34vw; height: 34vw; max-width: 440px; max-height: 440px;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0));
+    }
+
+    /* Subtle Hairline Outer Border */
+    .inner-frame {
+      position: fixed;
+      inset: 12px;
+      border: 1px solid var(--frame-line);
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Layer 1: Golden Light Motes Canvas */
+    #motes {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Layer 1B: Drifting Watercolor Eucalyptus Leaves */
+    .leaves-layer {
+      position: fixed;
+      inset: -4%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .leaf-wrap {
+      position: absolute;
+      top: -120px;
+      will-change: transform;
+    }
+
+    @keyframes leafFallA {
+      0%   { transform: translate3d(0, -10vh, 0) rotate(-14deg); opacity: 0; }
+      10%  { opacity: 0.72; }
+      50%  { transform: translate3d(28px, 52vh, 0) rotate(22deg); opacity: 0.65; }
+      90%  { opacity: 0.45; }
+      100% { transform: translate3d(-16px, 112vh, 0) rotate(-18deg); opacity: 0; }
+    }
+
+    @keyframes leafFallB {
+      0%   { transform: translate3d(0, -12vh, 0) rotate(18deg) scaleX(-1); opacity: 0; }
+      12%  { opacity: 0.68; }
+      50%  { transform: translate3d(-34px, 48vh, 0) rotate(-20deg) scaleX(-1); opacity: 0.60; }
+      90%  { opacity: 0.40; }
+      100% { transform: translate3d(20px, 114vh, 0) rotate(14deg) scaleX(-1); opacity: 0; }
+    }
+
+    .leaf-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 6px 14px rgba(72, 92, 68, 0.08));
+    }
+
+    .l1 { left: 2%;  width: 60px; } .l1 .leaf-img { animation: leafFallA 17s linear -3s infinite; }
+    .l2 { left: 10%; width: 48px; } .l2 .leaf-img { animation: leafFallB 21s linear -9s infinite; }
+    .l3 { left: 82%; width: 58px; } .l3 .leaf-img { animation: leafFallB 18.5s linear -5s infinite; }
+    .l4 { left: 90%; width: 50px; } .l4 .leaf-img { animation: leafFallA 23s linear -12s infinite; }
+    .l5 { left: 18%; width: 42px; } .l5 .leaf-img { animation: leafFallA 25s linear -16s infinite; opacity: 0.35; }
+    .l6 { left: 74%; width: 46px; } .l6 .leaf-img { animation: leafFallB 22s linear -14s infinite; opacity: 0.38; }
+    .l7 { left: 5%;  width: 44px; } .l7 .leaf-img { animation: leafFallA 19.5s linear -7s infinite; opacity: 0.42; }
+
+    /* Layer 2: Corner Swaying Botanical Florals */
+    .floral-tl-wrap {
+      position: fixed;
+      top: -8px;
+      left: -8px;
+      width: clamp(135px, 34vw, 270px);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    .floral-tr-wrap {
+      position: fixed;
+      top: -8px;
+      right: -8px;
+      width: clamp(148px, 38vw, 305px);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+    }
+
+    @keyframes swayTL {
+      0%, 100% { transform: rotate(-1.6deg) translate3d(0, 0, 0); }
+      50%      { transform: rotate(2.1deg) translate3d(3px, 4px, 0); }
+    }
+
+    @keyframes swayTR {
+      0%, 100% { transform: rotate(1.8deg) translate3d(0, 0, 0); }
+      50%      { transform: rotate(-1.9deg) translate3d(-4px, 3px, 0); }
+    }
+
+    .floral-tl-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 0% 0%;
+      animation: swayTL 7.4s ease-in-out infinite;
+    }
+
+    .floral-tr-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 100% 0%;
+      animation: swayTR 8.6s ease-in-out infinite;
+    }
+
+    /* Layer 3: Safari Animals (Responsive: flex flow on mobile, pinned corners on desktop) */
+    @keyframes breatheGiraffe {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg) scale(1); }
+      50%      { transform: translateY(-5px) rotate(1.1deg) scale(1.014); }
+    }
+
+    @keyframes breatheElephant {
+      0%, 100% { transform: translateY(0px) rotate(0.9deg) scale(1); }
+      50%      { transform: translateY(-6px) rotate(-1.2deg) scale(1.016); }
+    }
+
+    @keyframes animalJoy {
+      0%   { transform: scale(1) rotate(0deg); }
+      25%  { transform: scale(1.06, 0.96) translateY(4px) rotate(-3deg); }
+      55%  { transform: scale(0.98, 1.05) translateY(-12px) rotate(3deg); }
+      80%  { transform: scale(1.02, 0.99) translateY(-2px) rotate(-1.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .animal-btn-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      pointer-events: auto;
+    }
+
+    .animal-left-img {
+      transform-origin: 30% 100%;
+      animation: breatheGiraffe 5.4s ease-in-out infinite;
+    }
+
+    .animal-right-img {
+      transform-origin: 70% 100%;
+      animation: breatheElephant 4.8s ease-in-out infinite;
+    }
+
+    .animal-btn-img.wiggle {
+      animation: animalJoy 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    /* Mobile Animal Flex Stage (never overlaps text on small screens) */
+    .mobile-animals {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 480px;
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 8px;
+      pointer-events: none;
+    }
+
+    .mob-animal-left {
+      width: 54%;
+      will-change: transform;
+    }
+
+    .mob-animal-right {
+      width: 42%;
+      will-change: transform;
+    }
+
+    /* Desktop Pinned Corner Animals (>= 900px) */
+    .desktop-animals {
+      display: none;
+    }
+
+    /* Central Editorial Card / Container */
+    .main-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      padding: 112px 22px 10px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      will-change: transform;
+    }
+
+    .invite-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 12.5px;
+      letter-spacing: 5.5px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      padding-left: 5.5px;
+      margin-bottom: 6px;
+    }
+
+    .rule-top {
+      width: 96px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(0,0,0,0), var(--rule-color), rgba(0,0,0,0));
+      margin-bottom: 2px;
+      transform: scaleX(0);
+      transition: transform 0.8s ease 0.25s;
+    }
+
+    body.opened .rule-top {
+      transform: scaleX(1);
+    }
+
+    /* Calligraphy Sweep Reveal (never clips capital M top curve!) */
+    .hero-name {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(74px, 19vw, 96px);
+      line-height: 1.2;
+      padding: 16px 20px 6px 20px;
+      margin-top: -6px;
+      color: var(--accent);
+      text-shadow: 0 3px 16px rgba(188, 112, 77, 0.14);
+      clip-path: inset(-35px 100% -35px -20px);
+      opacity: 0;
+    }
+
+    @keyframes calSweep {
+      0%   { clip-path: inset(-35px 100% -35px -20px); opacity: 0.2; }
+      12%  { opacity: 1; }
+      94%  { clip-path: inset(-35px 0% -35px -20px); opacity: 1; }
+      100% { clip-path: none; opacity: 1; }
+    }
+
+    body.opened .hero-name {
+      animation: calSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+
+    .parents {
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--ink-soft);
+      opacity: 0.80;
+      margin-top: -2px;
+      margin-bottom: 8px;
+    }
+
+    .poetic {
+      font-style: italic;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--ink);
+      max-width: 340px;
+      margin-bottom: 12px;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid rgba(104, 130, 99, 0.28);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 14px;
+    }
+
+    .info-grid {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .datetime-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 13px 12px;
+      border-top: 1px solid var(--rule-color);
+      border-bottom: 1px solid var(--rule-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dt-weekday {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      padding-left: 4px;
+    }
+
+    .dt-date {
+      font-weight: 600;
+      font-size: 25px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .dt-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .ics-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 252, 0.85);
+      border: 1px solid rgba(188, 112, 77, 0.28);
+      color: var(--accent);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .ics-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    .addr-block {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .addr-line1 {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 20.5px;
+      color: var(--ink);
+    }
+
+    .addr-line2 {
+      font-weight: 500;
+      font-size: 17px;
+      color: var(--ink-soft);
+    }
+
+    .addr-venue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      margin-top: 2px;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 1.25;
+      letter-spacing: 0.3px;
+      color: var(--ink-soft);
+      opacity: 0.82;
+      margin-bottom: 8px;
+    }
+
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(104, 130, 99, 0.42);
+      background: var(--card-bg);
+      color: var(--eyebrow);
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .maps-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    .gift-pill {
+      width: 100%;
+      max-width: 380px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 20px rgba(80, 65, 52, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .gift-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .gift-text {
+      font-weight: 600;
+      font-size: 19px;
+      color: var(--ink);
+    }
+
+    .rsvp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(74, 102, 69, 0.28);
+      transition: background 0.2s ease, transform 0.15s ease;
+      margin-bottom: 6px;
+    }
+
+    .rsvp-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+    .rsvp-hint {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink-soft);
+      opacity: 0.9;
+    }
+
+    /* Desktop Full-Screen Botanical Layout (>= 900px) */
+    @media (min-width: 900px) {
+      .stage {
+        justify-content: center;
+        padding: 28px 24px;
+      }
+
+      .inner-frame {
+        inset: 18px;
+        border-radius: 20px;
+      }
+
+      .floral-tl-wrap {
+        width: clamp(200px, 19vw, 280px);
+      }
+
+      .floral-tr-wrap {
+        width: clamp(220px, 21vw, 310px);
+      }
+
+      .mobile-animals {
+        display: none;
+      }
+
+      .desktop-animals {
+        display: block;
+      }
+
+      .desk-animal-left {
+        position: fixed;
+        bottom: -6px;
+        left: 0;
+        width: clamp(220px, 22vw, 330px);
+        z-index: 4;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .desk-animal-right {
+        position: fixed;
+        bottom: -6px;
+        right: 0;
+        width: clamp(190px, 18.5vw, 275px);
+        z-index: 4;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .main-wrap {
+        max-width: 650px;
+        padding: 0;
+        margin: auto;
+      }
+
+      .invite-card {
+        background: rgba(255, 255, 252, 0.76);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1.2px solid rgba(188, 112, 77, 0.24);
+        border-radius: 28px;
+        padding: 32px 34px 26px 34px;
+        box-shadow: 0 24px 60px rgba(54, 78, 52, 0.10);
+      }
+
+      .hero-name {
+        font-size: 100px;
+      }
+
+      .poetic {
+        max-width: 480px;
+        font-size: 21.5px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 16px;
+        align-items: stretch;
+        width: 100%;
+        margin: 4px 0 18px 0;
+      }
+
+      .datetime-box {
+        max-width: none;
+        border-top: 0;
+        border-bottom: 0;
+        border-right: 1px solid var(--rule-color);
+        justify-content: center;
+        padding: 10px 16px 10px 4px;
+      }
+
+      .addr-block {
+        max-width: none;
+        justify-content: center;
+        padding: 10px 4px 10px 8px;
+      }
+
+      .addr-line1 {
+        font-size: 19px;
+        white-space: nowrap;
+      }
+
+      .addr-line2 {
+        font-size: 16px;
+        white-space: nowrap;
+      }
+
+      .addr-venue {
+        font-size: 13.5px;
+        white-space: nowrap;
+      }
+
+      .maps-btn {
+        font-size: 10px;
+        padding: 7px 14px;
+        white-space: nowrap;
+      }
+
+      .gift-pill {
+        max-width: 460px;
+      }
+    }
+
+    /* Gentle Stagger Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    body.opened .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.opened .d1 { transition-delay: 0.08s; }
+    body.opened .d2 { transition-delay: 0.35s; }
+    body.opened .d3 { transition-delay: 0.55s; }
+    body.opened .d4 { transition-delay: 0.70s; }
+    body.opened .d5 { transition-delay: 0.82s; }
+    body.opened .d6 { transition-delay: 0.94s; }
+
+    /* Floating Sound Pill */
+    .sound-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 252, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--eyebrow);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(45, 68, 43, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.2s ease;
+    }
+
+    .sound-toggle.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .sound-toggle:hover { background: #FFFFFF; }
+
+    /* Floating Terracotta Hearts on Animal Tap */
+    @keyframes floatHeart {
+      0%   { opacity: 0; transform: translate(-50%, 0) scale(0.6); }
+      20%  { opacity: 0.95; transform: translate(-50%, -14px) scale(1.05); }
+      100% { opacity: 0; transform: translate(-50%, -74px) scale(0.9); }
+    }
+
+    .tap-heart {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      color: var(--accent);
+      font-size: 20px;
+      animation: floatHeart 1.15s ease-out forwards;
+    }
+
+    /* Welcome Envelope Overlay */
+    #welcomeOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(228, 241, 226, 0.84);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    #welcomeOverlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 36px 26px 30px 26px;
+      border-radius: 26px;
+      background: rgba(255, 255, 252, 0.93);
+      border: 1.2px solid var(--card-border);
+      box-shadow: 0 24px 60px rgba(54, 78, 52, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .seal-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: rgba(91, 122, 86, 0.12);
+      border: 1px solid rgba(91, 122, 86, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: var(--eyebrow);
+    }
+
+    .w-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 3.4px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 10px;
+    }
+
+    .w-prefix {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 4.5px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .w-name {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 84px;
+      line-height: 1.22;
+      padding: 14px 18px 4px 18px;
+      color: var(--accent);
+    }
+
+    .w-parents {
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--ink-soft);
+      opacity: 0.85;
+      margin-bottom: 22px;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 10px 24px rgba(74, 102, 69, 0.28), 0 0 0 0 rgba(91, 122, 86, 0.34); }
+      60% { box-shadow: 0 12px 26px rgba(74, 102, 69, 0.34), 0 0 0 12px rgba(91, 122, 86, 0); }
+    }
+
+    #openBtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: gentlePulse 2.4s infinite;
+      margin-bottom: 14px;
+    }
+
+    #openBtn:hover { background: var(--btn-hover); }
+
+    .w-sound-note {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      opacity: 0.84;
+    }
+  </style>
+</head>
+<body class="locked">
+  <audio id="bgAudioA" src="assets/musica-kalimba.mp3" preload="auto" playsinline></audio>
+  <audio id="bgAudioB" preload="none" playsinline></audio>
+
+  <div id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="seal-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="M2 7l10 6.5L22 7" />
+        </svg>
+      </div>
+      <div class="w-kicker">Você recebeu um convite especial</div>
+      <div class="w-prefix">Chá de Bebê do</div>
+      <div class="w-name">Mateo</div>
+      <div class="w-parents">Veronyca &amp; Eduardo</div>
+      <button id="openBtn" type="button">
+        <span>Abrir Convite</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+      <div class="w-sound-note">&#9835; Ative o som do celular para ouvir a música</div>
+    </div>
+  </div>
+
+  <button id="soundToggle" class="sound-toggle" type="button" aria-label="Alternar música">
+    <span id="soundIcon">&#128266;</span>
+    <span id="soundLabel">Música</span>
+  </button>
+
+  <div class="stage">
+    <!-- Layer 0: Parallax Ambient Clouds -->
+    <div class="ambient-layer" data-parallax="-18">
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+
+    <!-- Layer 1: Golden Motes Canvas + Drifting Watercolor Eucalyptus Leaves -->
+    <canvas id="motes"></canvas>
+    <div class="leaves-layer">
+      <div class="leaf-wrap l1" data-parallax="16"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l2" data-parallax="24"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l3" data-parallax="18"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l4" data-parallax="26"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l5" data-parallax="14"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l6" data-parallax="22"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+      <div class="leaf-wrap l7" data-parallax="15"><img class="leaf-img" src="assets/leaf-sprig.png" alt="" /></div>
+    </div>
+
+    <!-- Layer 2: Corner Botanical Florals -->
+    <div class="floral-tl-wrap" data-parallax="16">
+      <img class="floral-tl-img" src="assets/floral-tl.png" alt="" />
+    </div>
+    <div class="floral-tr-wrap" data-parallax="20">
+      <img class="floral-tr-img" src="assets/floral-tr.png" alt="" />
+    </div>
+
+    <!-- Outer Hairline Border -->
+    <div class="inner-frame"></div>
+
+    <!-- Desktop Pinned Interactive Safari Animals -->
+    <div class="desktop-animals">
+      <div class="desk-animal-left" data-parallax="24">
+        <img class="animal-btn-img animal-left-img interactive-animal" src="assets/safari-giraffe-lion.png" alt="Girafa e Leãozinho" title="Toque para interagir" />
+      </div>
+      <div class="desk-animal-right" data-parallax="28">
+        <img class="animal-btn-img animal-right-img interactive-animal" src="assets/safari-elephant.png" alt="Elefantinho" title="Toque para interagir" />
+      </div>
+    </div>
+
+    <!-- Central Card Wrapper -->
+    <main class="main-wrap" data-parallax="6">
+      <div class="invite-card">
+        <div class="eyebrow reveal d1">CHÁ DE BEBÊ DO</div>
+        <div class="rule-top"></div>
+        <div class="hero-name">Mateo</div>
+        <div class="parents reveal d2">Veronyca &amp; Eduardo</div>
+        <div class="poetic reveal d2">Uma doce e bela aventura está prestes a começar.</div>
+
+        <div id="countdown" class="countdown-pill reveal d3">Calculando contagem regressiva...</div>
+
+        <div class="info-grid reveal d3">
+          <section class="datetime-box">
+            <div class="dt-weekday">Sábado</div>
+            <div class="dt-date">30 de Janeiro de 2027</div>
+            <div class="dt-time">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+              <span>às 14:00h</span>
+            </div>
+            <button id="icsBtn" class="ics-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>+ Salvar na Agenda</span>
+            </button>
+          </section>
+
+          <section class="addr-block">
+            <div class="addr-line1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BC704D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Av. Presidente Kennedy, 3206</span>
+            </div>
+            <div class="addr-line2">Boa Vista — São Caetano do Sul - SP</div>
+            <div class="addr-venue">
+              <span>Residencial Pateo Catalunya - Portaria 02</span>
+              <span>Salão de Festas - Torre 01</span>
+            </div>
+            <a id="mapsLink" class="maps-btn" href="https://www.google.com/maps/search/?api=1&query=Av.%20Presidente%20Kennedy%2C%203206%20-%20Boa%20Vista%2C%20S%C3%A3o%20Caetano%20do%20Sul%20-%20SP" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Como Chegar (Google Maps)</span>
+            </a>
+          </section>
+        </div>
+
+        <section class="gift-pill reveal d4">
+          <div class="gift-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12" />
+              <rect x="2" y="7" width="20" height="5" rx="1" />
+              <line x1="12" y1="22" x2="12" y2="7" />
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+            </svg>
+            <span>Sugestão de Presente</span>
+          </div>
+          <div class="gift-text">Pacote de fralda M ou G + Mimo</div>
+        </section>
+
+        <a id="rsvpLink" class="rsvp-btn reveal d5" href="https://wa.me/5515991412025?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20Ch%C3%A1%20de%20Beb%C3%AA%20do%20Mateo!" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2.1.4-.1.6l-.5.6c.4.8 1 1.4 1.8 1.8l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.7-.6.3-1.5.4-2.8-.2-1.3-.6-2.8-2-3.4-3.4-.6-1.3-.5-2.2-.2-2.8z" fill="#FFFFFF" stroke="none" />
+          </svg>
+          <span>Confirmar Presença</span>
+        </a>
+        <div class="rsvp-hint reveal d6">WhatsApp &bull; (15) 99141-2025</div>
+      </div>
+    </main>
+
+    <!-- Mobile Interactive Safari Animals (normal flex flow below buttons) -->
+    <div class="mobile-animals">
+      <div class="mob-animal-left" data-parallax="20">
+        <img class="animal-btn-img animal-left-img interactive-animal" src="assets/safari-giraffe-lion.png" alt="Girafa e Leãozinho" />
+      </div>
+      <div class="mob-animal-right" data-parallax="24">
+        <img class="animal-btn-img animal-right-img interactive-animal" src="assets/safari-elephant.png" alt="Elefantinho" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById("welcomeOverlay");
+      const openBtn = document.getElementById("openBtn");
+      const audioA = document.getElementById("bgAudioA");
+      const audioB = document.getElementById("bgAudioB");
+      const soundToggle = document.getElementById("soundToggle");
+      const soundIcon = document.getElementById("soundIcon");
+      const soundLabel = document.getElementById("soundLabel");
+      const countdownEl = document.getElementById("countdown");
+      const icsBtn = document.getElementById("icsBtn");
+
+      // ================================================================
+      // 1. SEAMLESS CROSSFADED KALIMBA MUSIC LOOP ENGINE
+      // ================================================================
+      let activeDeck = audioA;
+      let standbyDeck = audioB;
+      let userMuted = false;
+      let isCrossfading = false;
+      let fadeRaf = null;
+      const TARGET_VOL = 0.85;
+      const XFADE_SEC = 1.45;
+
+      function updateSoundUI(playing) {
+        soundIcon.textContent = playing ? "🔊" : "🔇";
+        soundLabel.textContent = playing ? "Música" : "Mudo";
+      }
+
+      function tweenVolume(el, from, to, ms, onDone) {
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / ms);
+          el.volume = Math.max(0, Math.min(1, from + (to - from) * p));
+          if (p < 1) {
+            requestAnimationFrame(step);
+          } else if (onDone) {
+            onDone();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function triggerCrossfade() {
+        if (isCrossfading || userMuted || activeDeck.paused) return;
+        isCrossfading = true;
+        const outgoing = activeDeck;
+        const incoming = standbyDeck;
+        incoming.currentTime = 0;
+        incoming.volume = 0;
+
+        const playP = incoming.play();
+        const startFades = () => {
+          tweenVolume(outgoing, outgoing.volume, 0, XFADE_SEC * 1000, () => {
+            outgoing.pause();
+            outgoing.currentTime = 0;
+          });
+          tweenVolume(incoming, 0, TARGET_VOL, XFADE_SEC * 1000, () => {
+            activeDeck = incoming;
+            standbyDeck = outgoing;
+            isCrossfading = false;
+          });
+        };
+
+        if (playP && typeof playP.then === "function") {
+          playP.then(startFades).catch(() => {
+            // Single-deck fallback loop
+            isCrossfading = false;
+            outgoing.loop = true;
+          });
+        } else {
+          startFades();
+        }
+      }
+
+      setInterval(() => {
+        if (userMuted || activeDeck.paused || isCrossfading) return;
+        const dur = activeDeck.duration;
+        if (Number.isFinite(dur) && dur > 3 && activeDeck.currentTime >= dur - 1.55) {
+          triggerCrossfade();
+        }
+      }, 150);
+
+      // Backup ended safeguard
+      audioA.addEventListener("ended", () => {
+        if (!userMuted && !isCrossfading && activeDeck === audioA) {
+          audioA.currentTime = 0;
+          audioA.play().catch(() => {});
+        }
+      });
+      audioB.addEventListener("ended", () => {
+        if (!userMuted && !isCrossfading && activeDeck === audioB) {
+          audioB.currentTime = 0;
+          audioB.play().catch(() => {});
+        }
+      });
+
+      openBtn.addEventListener("click", () => {
+        userMuted = false;
+        audioA.volume = 0;
+        audioA.loop = true; // fallback safeguard if secondary audio is deferred
+        try {
+          const pA = audioA.play();
+          updateSoundUI(true);
+          if (pA && typeof pA.then === "function") {
+            pA.then(() => {
+              audioA.loop = false;
+              tweenVolume(audioA, 0, TARGET_VOL, 650);
+              updateSoundUI(true);
+            }).catch(() => updateSoundUI(false));
+          } else {
+            audioA.loop = false;
+            tweenVolume(audioA, 0, TARGET_VOL, 650);
+          }
+
+          // Attach src and gesture-unlock standby deck cleanly after first click
+          if (!audioB.getAttribute("src")) {
+            audioB.src = "assets/musica-kalimba.mp3";
+          }
+          audioB.volume = 0;
+          const pB = audioB.play();
+          if (pB && typeof pB.then === "function") {
+            pB.then(() => {
+              audioB.pause();
+              audioB.currentTime = 0;
+            }).catch(() => {});
+          }
+        } catch (err) {
+          updateSoundUI(false);
+        }
+
+        overlay.classList.add("hidden");
+        document.body.classList.remove("locked");
+        document.body.classList.add("opened");
+        soundToggle.classList.add("visible");
+      });
+
+      soundToggle.addEventListener("click", () => {
+        if (activeDeck.paused) {
+          userMuted = false;
+          activeDeck.volume = TARGET_VOL;
+          const p = activeDeck.play();
+          updateSoundUI(true);
+          if (p && typeof p.catch === "function") p.catch(() => updateSoundUI(false));
+        } else {
+          userMuted = true;
+          isCrossfading = false;
+          audioA.pause();
+          audioB.pause();
+          updateSoundUI(false);
+        }
+      });
+
+      // ================================================================
+      // 2. MULTI-LAYER MOUSE & BREEZE PARALLAX + LIGHT MOTES CANVAS
+      // ================================================================
+      let targetX = 0;
+      let targetY = 0;
+      let curX = 0;
+      let curY = 0;
+      let pointerMovedRecently = false;
+      let lastPointerTime = 0;
+
+      function updatePointer(clientX, clientY) {
+        const w = window.innerWidth || 1;
+        const h = window.innerHeight || 1;
+        targetX = Math.max(-1, Math.min(1, (clientX / w - 0.5) * 2));
+        targetY = Math.max(-1, Math.min(1, (clientY / h - 0.5) * 2));
+        pointerMovedRecently = true;
+        lastPointerTime = performance.now();
+      }
+
+      window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener("pointermove", (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+
+      const parallaxEls = Array.from(document.querySelectorAll("[data-parallax]"));
+      const canvas = document.getElementById("motes");
+      const ctx = canvas.getContext("2d");
+      const motes = Array.from({ length: 24 }, (_, i) => {
+        const s1 = Math.sin(i * 12.9898) * 43758.5453;
+        const s2 = Math.sin(i * 78.233) * 19341.123;
+        return {
+          x: s1 - Math.floor(s1),
+          y: s2 - Math.floor(s2),
+          r: 1.8 + (i % 5) * 0.85,
+          vy: 0.008 + (i % 5) * 0.003,
+          depth: 0.4 + (i % 4) * 0.25,
+          phase: i * 0.78,
+        };
+      });
+
+      function resizeMotes() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeMotes();
+      window.addEventListener("resize", resizeMotes);
+
+      let prevNow = performance.now();
+      function animateScene(now) {
+        const dt = Math.min(0.05, (now - prevNow) / 1000);
+        prevNow = now;
+        const sec = now / 1000;
+
+        // If user hasn't moved mouse recently (e.g. mobile idle), apply gentle botanical breeze drift
+        if (!pointerMovedRecently || now - lastPointerTime > 3800) {
+          targetX = Math.sin(sec * 0.35) * 0.22;
+          targetY = Math.cos(sec * 0.28) * 0.16;
+        }
+
+        curX += (targetX - curX) * 0.085;
+        curY += (targetY - curY) * 0.085;
+
+        for (const el of parallaxEls) {
+          const depth = Number(el.getAttribute("data-parallax")) || 0;
+          const dx = curX * depth;
+          const dy = curY * (depth * 0.72);
+          el.style.transform = "translate3d(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px, 0)";
+        }
+
+        // Floating golden bokeh motes reacting subtly to pointer parallax
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        for (const m of motes) {
+          m.y = (m.y - m.vy * dt + 1) % 1;
+          const px = m.x * w + Math.sin(sec * 0.65 + m.phase) * 14 + curX * (16 * m.depth);
+          const py = m.y * h + curY * (12 * m.depth);
+          const alpha = 0.20 + 0.28 * (0.5 + 0.5 * Math.sin(sec * 1.6 + m.phase));
+          const g = ctx.createRadialGradient(px, py, 0, px, py, m.r * 2.5);
+          g.addColorStop(0, "rgba(210, 155, 108, " + alpha.toFixed(3) + ")");
+          g.addColorStop(1, "rgba(210, 155, 108, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, m.r * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateScene);
+      }
+      requestAnimationFrame(animateScene);
+
+      // ================================================================
+      // 3. INTERACTIVE SAFARI ANIMALS (TAP/CLICK FOR BOUNCE & HEARTS)
+      // ================================================================
+      document.querySelectorAll(".interactive-animal").forEach((imgEl) => {
+        imgEl.addEventListener("click", (e) => {
+          imgEl.classList.remove("wiggle");
+          void imgEl.offsetWidth; // trigger CSS animation restart
+          imgEl.classList.add("wiggle");
+          setTimeout(() => imgEl.classList.remove("wiggle"), 700);
+
+          const rect = imgEl.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width * 0.5;
+          const cy = e.clientY || rect.top + rect.height * 0.35;
+          [-18, 0, 18].forEach((offsetX, idx) => {
+            setTimeout(() => {
+              const heart = document.createElement("div");
+              heart.className = "tap-heart";
+              heart.textContent = "♥";
+              heart.style.left = (cx + offsetX) + "px";
+              heart.style.top = (cy - 12 - idx * 6) + "px";
+              document.body.appendChild(heart);
+              setTimeout(() => heart.remove(), 1200);
+            }, idx * 95);
+          });
+        });
+      });
+
+      // ================================================================
+      // 4. COUNTDOWN & CALENDAR .ICS EXPORT
+      // ================================================================
+      const targetTime = new Date("2027-01-30T14:00:00-03:00").getTime();
+      function refreshCountdown() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          countdownEl.textContent = "✨ É hoje! Esperamos você!";
+          return;
+        }
+        const totalMin = Math.floor(diff / 60000);
+        const days = Math.floor(totalMin / (60 * 24));
+        const hours = Math.floor((totalMin % (60 * 24)) / 60);
+        const mins = totalMin % 60;
+        countdownEl.textContent = "Faltam " + days + " dias · " + hours + "h " + mins + "min";
+      }
+      refreshCountdown();
+      setInterval(refreshCountdown, 30000);
+
+      icsBtn.addEventListener("click", () => {
+        const icsLines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Cha de Bebe do Mateo//PT-BR",
+          "BEGIN:VEVENT",
+          "UID:cha-de-bebe-mateo-20270130@convite",
+          "DTSTAMP:20261203T200000Z",
+          "DTSTART:20270130T170000Z",
+          "DTEND:20270130T210000Z",
+          "SUMMARY:Chá de Bebê do Mateo",
+          "LOCATION:Av. Presidente Kennedy\\, 3206 - Boa Vista\\, São Caetano do Sul - SP (Residencial Pateo Catalunya - Portaria 02\\, Salão de Festas - Torre 01)",
+          "DESCRIPTION:Veronyca & Eduardo esperam você para o Chá de Bebê do Mateo! Sugestão de presente: Pacote de fralda M ou G + Mimo.",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "cha-de-bebe-mateo.ics";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -906,6 +906,298 @@
       color: var(--ink-soft);
       opacity: 0.84;
     }
+
+    /* Animated In-Page RSVP Modal (Safári Boho) */
+    .rsvp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(54, 72, 50, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .rsvp-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .rsvp-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      max-height: 92svh;
+      overflow-y: auto;
+      background: rgba(255, 255, 251, 0.96);
+      border: 1.3px solid var(--card-border);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 28px 64px rgba(38, 56, 35, 0.24);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.34s cubic-bezier(0.2, 0.85, 0.25, 1);
+      text-align: left;
+    }
+
+    .rsvp-modal-backdrop.open .rsvp-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .rsvp-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(104, 130, 99, 0.28);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .rsvp-close-btn:hover { background: rgba(91, 122, 86, 0.10); transform: scale(1.05); }
+
+    .rsvp-modal-head {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 0 18px;
+    }
+
+    .rsvp-modal-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 4px;
+    }
+
+    .rsvp-modal-title {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: 46px;
+      line-height: 1.15;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    .rsvp-modal-sub {
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin: 4px 0 0;
+    }
+
+    .rsvp-field { margin-bottom: 14px; }
+
+    .rsvp-field label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--eyebrow);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.2px solid rgba(104, 130, 99, 0.34);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rsvp-input:focus {
+      border-color: var(--btn-bg);
+      box-shadow: 0 0 0 3px rgba(91, 122, 86, 0.16);
+    }
+
+    .companion-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .add-comp-btn {
+      flex-shrink: 0;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1.2px solid rgba(91, 122, 86, 0.38);
+      background: rgba(91, 122, 86, 0.12);
+      color: var(--eyebrow);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .add-comp-btn:hover { background: rgba(91, 122, 86, 0.20); }
+
+    .companion-note {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 5px;
+    }
+
+    .companion-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .companion-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(188, 112, 77, 0.12);
+      border: 1px solid rgba(188, 112, 77, 0.28);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .companion-chip button {
+      border: none;
+      background: none;
+      color: #8E4F32;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .rsvp-people-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(91, 122, 86, 0.10);
+      border: 1px solid rgba(91, 122, 86, 0.24);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--eyebrow);
+      margin-bottom: 14px;
+    }
+
+    .rsvp-error-box {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(180, 62, 54, 0.10);
+      border: 1px solid rgba(180, 62, 54, 0.28);
+      color: #8F2B24;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .rsvp-error-box.visible { display: block; }
+
+    .rsvp-submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--btn-bg);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(91, 122, 86, 0.26);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .rsvp-submit-btn:hover:not(:disabled) {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+    .rsvp-submit-btn:disabled { opacity: 0.72; cursor: not-allowed; }
+
+    .rsvp-success-view {
+      display: none;
+      text-align: center;
+      padding: 8px 4px 4px;
+    }
+    .rsvp-success-view.active { display: block; }
+    .rsvp-form-view.hidden { display: none; }
+
+    .success-seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      background: rgba(91, 122, 86, 0.14);
+      border: 1.5px solid rgba(91, 122, 86, 0.34);
+      color: var(--btn-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-summary {
+      background: rgba(228, 241, 226, 0.55);
+      border: 1px solid rgba(104, 130, 99, 0.24);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rsvp-secondary-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(104, 130, 99, 0.34);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .rsvp-secondary-btn:hover { background: rgba(91, 122, 86, 0.08); }
   </style>
 </head>
 <body class="locked">
@@ -1051,16 +1343,77 @@
           <div class="gift-text">Pacote de fralda M ou G + Mimo</div>
         </section>
 
-        <a id="rsvpLink" class="rsvp-btn reveal d5" href="https://wa.me/5515991412025?text=Ol%C3%A1!%20Confirmo%20minha%20presen%C3%A7a%20no%20Ch%C3%A1%20de%20Beb%C3%AA%20do%20Mateo!" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2.1.4-.1.6l-.5.6c.4.8 1 1.4 1.8 1.8l.6-.5c.2-.2.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.7-.6.3-1.5.4-2.8-.2-1.3-.6-2.8-2-3.4-3.4-.6-1.3-.5-2.2-.2-2.8z" fill="#FFFFFF" stroke="none" />
+        <button id="rsvpOpenBtn" class="rsvp-btn reveal d5" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
           <span>Confirmar Presença</span>
-        </a>
-        <div class="rsvp-hint reveal d6">WhatsApp &bull; (15) 99141-2025</div>
+        </button>
+        <div id="rsvpStatusHint" class="rsvp-hint reveal d6">Confirme sua presença online em segundos</div>
       </div>
     </main>
+
+    <!-- Animated In-Page RSVP Modal (keeps music playing) -->
+    <div id="rsvpModal" class="rsvp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+      <div class="rsvp-modal-card">
+        <button id="rsvpCloseBtn" class="rsvp-close-btn" type="button" aria-label="Fechar janela">×</button>
+
+        <div id="rsvpFormView" class="rsvp-form-view">
+          <div class="rsvp-modal-head">
+            <div class="rsvp-modal-eyebrow">Confirmação de Presença</div>
+            <h2 id="rsvpModalTitle" class="rsvp-modal-title">Chá do Mateo</h2>
+            <p class="rsvp-modal-sub">Preencha seus dados para confirmar sua presença</p>
+          </div>
+
+          <form id="rsvpForm" novalidate>
+            <input id="rsvpHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;width:1px;height:1px;" />
+
+            <div class="rsvp-field">
+              <label for="rsvpName">Seu nome completo *</label>
+              <input id="rsvpName" class="rsvp-input" name="nome" type="text" autocomplete="name" required maxlength="120" placeholder="Ex.: Maria Clara Silva" />
+            </div>
+
+            <div class="rsvp-field">
+              <label for="rsvpPhone">Telefone / WhatsApp *</label>
+              <input id="rsvpPhone" class="rsvp-input" name="telefone" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999" />
+            </div>
+
+            <div class="rsvp-field">
+              <label for="companionInput">Nomes dos acompanhantes (opcional)</label>
+              <div class="companion-row">
+                <input id="companionInput" class="rsvp-input" type="text" maxlength="100" placeholder="Ex.: Nome completo" />
+                <button id="addCompanionBtn" class="add-comp-btn" type="button">+ Adicionar</button>
+              </div>
+              <div class="companion-note">Vai levar mais alguém? Digite cada nome e toque em + Adicionar.</div>
+              <div id="companionChips" class="companion-chips"></div>
+            </div>
+
+            <div id="rsvpPeopleBadge" class="rsvp-people-pill">Total nesta confirmação: 1 pessoa</div>
+            <div id="rsvpError" class="rsvp-error-box" role="alert"></div>
+
+            <button id="rsvpSubmitBtn" class="rsvp-submit-btn" type="submit">Confirmar Agora</button>
+          </form>
+        </div>
+
+        <div id="rsvpSuccessView" class="rsvp-success-view">
+          <div class="success-seal" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <div class="rsvp-modal-eyebrow">Tudo certo!</div>
+          <h2 class="rsvp-modal-title">Presença Confirmada</h2>
+          <p class="rsvp-modal-sub">Mal podemos esperar para celebrar com você!</p>
+          <div id="rsvpSuccessSummary" class="success-summary"></div>
+          <div class="success-actions">
+            <button id="rsvpSuccessIcsBtn" class="rsvp-submit-btn" type="button">+ Salvar na Agenda</button>
+            <button id="rsvpAnotherBtn" class="rsvp-secondary-btn" type="button">Enviar outra confirmação</button>
+            <button id="rsvpDoneBtn" class="rsvp-secondary-btn" type="button">Voltar ao Convite</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Mobile Interactive Safari Animals (normal flex flow below buttons) -->
     <div class="mobile-animals">
@@ -1395,6 +1748,239 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // ================================================================
+      // 5. ANIMATED ONLINE RSVP MODAL (KEEPS KALIMBA AUDIO PLAYING)
+      // ================================================================
+      const PROD_RSVP_API_URL = "https://cha-do-mateo-painel.vercel.app/api/rsvp";
+      const isLocalHost =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1";
+      const RSVP_API_URL = isLocalHost ? "/api/rsvp" : PROD_RSVP_API_URL;
+      const STORAGE_KEY = "mateo_rsvp_confirmed_v1";
+
+      const rsvpOpenBtn = document.getElementById("rsvpOpenBtn");
+      const rsvpStatusHint = document.getElementById("rsvpStatusHint");
+      const rsvpModal = document.getElementById("rsvpModal");
+      const rsvpCloseBtn = document.getElementById("rsvpCloseBtn");
+      const rsvpFormView = document.getElementById("rsvpFormView");
+      const rsvpSuccessView = document.getElementById("rsvpSuccessView");
+      const rsvpForm = document.getElementById("rsvpForm");
+      const rsvpHp = document.getElementById("rsvpHp");
+      const rsvpName = document.getElementById("rsvpName");
+      const rsvpPhone = document.getElementById("rsvpPhone");
+      const companionInput = document.getElementById("companionInput");
+      const addCompanionBtn = document.getElementById("addCompanionBtn");
+      const companionChips = document.getElementById("companionChips");
+      const rsvpPeopleBadge = document.getElementById("rsvpPeopleBadge");
+      const rsvpError = document.getElementById("rsvpError");
+      const rsvpSubmitBtn = document.getElementById("rsvpSubmitBtn");
+      const rsvpSuccessSummary = document.getElementById("rsvpSuccessSummary");
+      const rsvpSuccessIcsBtn = document.getElementById("rsvpSuccessIcsBtn");
+      const rsvpAnotherBtn = document.getElementById("rsvpAnotherBtn");
+      const rsvpDoneBtn = document.getElementById("rsvpDoneBtn");
+
+      let companions = [];
+
+      function maskBrPhone(value) {
+        const digits = String(value || "").replace(/\D/g, "").slice(0, 11);
+        if (digits.length <= 2) return digits.length ? "(" + digits : "";
+        if (digits.length <= 6) return "(" + digits.slice(0, 2) + ") " + digits.slice(2);
+        if (digits.length <= 10) return "(" + digits.slice(0, 2) + ") " + digits.slice(2, 6) + "-" + digits.slice(6);
+        return "(" + digits.slice(0, 2) + ") " + digits.slice(2, 7) + "-" + digits.slice(7);
+      }
+
+      function refreshConfirmedHint() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            rsvpStatusHint.textContent = "✓ Presença confirmada • Toque para enviar outra";
+          }
+        } catch (err) {}
+      }
+      refreshConfirmedHint();
+
+      function renderCompanionChips() {
+        companionChips.innerHTML = "";
+        companions.forEach((name, idx) => {
+          const chip = document.createElement("span");
+          chip.className = "companion-chip";
+
+          const txt = document.createElement("span");
+          txt.textContent = name;
+          chip.appendChild(txt);
+
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.textContent = "×";
+          rmBtn.setAttribute("aria-label", "Remover " + name);
+          rmBtn.addEventListener("click", () => {
+            companions.splice(idx, 1);
+            renderCompanionChips();
+          });
+          chip.appendChild(rmBtn);
+          companionChips.appendChild(chip);
+        });
+
+        const total = 1 + companions.length;
+        rsvpPeopleBadge.textContent =
+          "Total nesta confirmação: " + total + (total === 1 ? " pessoa" : " pessoas");
+      }
+
+      function addTypedCompanion() {
+        const clean = companionInput.value.replace(/\s+/g, " ").trim();
+        if (!clean) return false;
+        if (companions.length >= 15) {
+          showRsvpError("Máximo de 15 acompanhantes por confirmação.");
+          return false;
+        }
+        companions.push(clean);
+        companionInput.value = "";
+        renderCompanionChips();
+        return true;
+      }
+
+      function showRsvpError(msg) {
+        rsvpError.textContent = msg;
+        rsvpError.classList.add("visible");
+      }
+
+      function clearRsvpError() {
+        rsvpError.textContent = "";
+        rsvpError.classList.remove("visible");
+      }
+
+      function openRsvpModal() {
+        clearRsvpError();
+        rsvpModal.classList.add("open");
+        if (rsvpFormView && !rsvpFormView.classList.contains("hidden")) {
+          setTimeout(() => rsvpName.focus(), 140);
+        }
+      }
+
+      function closeRsvpModal() {
+        rsvpModal.classList.remove("open");
+      }
+
+      function resetFormForNewEntry() {
+        clearRsvpError();
+        rsvpForm.reset();
+        companions = [];
+        renderCompanionChips();
+        rsvpSuccessView.classList.remove("active");
+        rsvpFormView.classList.remove("hidden");
+        setTimeout(() => rsvpName.focus(), 80);
+      }
+
+      rsvpOpenBtn.addEventListener("click", openRsvpModal);
+      rsvpCloseBtn.addEventListener("click", closeRsvpModal);
+      rsvpDoneBtn.addEventListener("click", closeRsvpModal);
+      rsvpAnotherBtn.addEventListener("click", resetFormForNewEntry);
+      rsvpSuccessIcsBtn.addEventListener("click", () => icsBtn.click());
+
+      rsvpModal.addEventListener("click", (e) => {
+        if (e.target === rsvpModal) closeRsvpModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && rsvpModal.classList.contains("open")) {
+          closeRsvpModal();
+        }
+      });
+
+      rsvpPhone.addEventListener("input", () => {
+        rsvpPhone.value = maskBrPhone(rsvpPhone.value);
+      });
+
+      addCompanionBtn.addEventListener("click", () => {
+        clearRsvpError();
+        if (addTypedCompanion()) companionInput.focus();
+      });
+
+      companionInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearRsvpError();
+          addTypedCompanion();
+        }
+      });
+
+      rsvpForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearRsvpError();
+        addTypedCompanion();
+
+        const nome = rsvpName.value.replace(/\s+/g, " ").trim();
+        const phoneDigits = rsvpPhone.value.replace(/\D/g, "");
+        if (nome.length < 2) {
+          showRsvpError("Informe seu nome completo para confirmar.");
+          rsvpName.focus();
+          return;
+        }
+        if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+          showRsvpError("Informe um telefone válido com DDD (ex.: 11 99999-9999).");
+          rsvpPhone.focus();
+          return;
+        }
+
+        rsvpSubmitBtn.disabled = true;
+        rsvpSubmitBtn.textContent = "Enviando...";
+
+        try {
+          const resp = await fetch(RSVP_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome,
+              telefone: rsvpPhone.value,
+              acompanhantes: companions,
+              website: rsvpHp.value
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            showRsvpError(data.error || "Não foi possível confirmar agora. Tente novamente.");
+            return;
+          }
+
+          try {
+            localStorage.setItem(STORAGE_KEY, nome);
+          } catch (err) {}
+          refreshConfirmedHint();
+
+          rsvpSuccessSummary.innerHTML = "";
+          const line1 = document.createElement("div");
+          line1.innerHTML = "<strong>Obrigado, </strong>";
+          const strongName = document.createElement("strong");
+          strongName.textContent = data.nome || nome;
+          line1.appendChild(strongName);
+          line1.appendChild(document.createTextNode("!"));
+          rsvpSuccessSummary.appendChild(line1);
+
+          const savedCompanions = Array.isArray(data.acompanhantes) ? data.acompanhantes : companions;
+          const total = data.totalPessoas || (1 + savedCompanions.length);
+          const line2 = document.createElement("div");
+          line2.style.marginTop = "4px";
+          line2.textContent =
+            "Confirmado para " + total + (total === 1 ? " pessoa" : " pessoas") +
+            (savedCompanions.length ? " (" + savedCompanions.join(", ") + ")" : "") + ".";
+          rsvpSuccessSummary.appendChild(line2);
+
+          const line3 = document.createElement("div");
+          line3.style.marginTop = "6px";
+          line3.style.opacity = "0.86";
+          line3.textContent = "Sábado, 30 de Janeiro de 2027 às 14:00h • Av. Presidente Kennedy, 3206.";
+          rsvpSuccessSummary.appendChild(line3);
+
+          rsvpFormView.classList.add("hidden");
+          rsvpSuccessView.classList.add("active");
+        } catch (err) {
+          showRsvpError("Erro de conexão ao enviar sua confirmação. Verifique sua internet e tente novamente.");
+        } finally {
+          rsvpSubmitBtn.disabled = false;
+          rsvpSubmitBtn.textContent = "Confirmar Agora";
+        }
       });
     })();
   </script>
